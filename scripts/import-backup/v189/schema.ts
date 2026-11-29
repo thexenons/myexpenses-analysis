@@ -3,7 +3,7 @@ import type initSqlJs from "sql.js";
 import { V189_SCHEMA_VERSION } from "./models.ts";
 
 export interface V189SchemaInfo {
-    schemaVersion: typeof V189_SCHEMA_VERSION | 190 | 191;
+    schemaVersion: typeof V189_SCHEMA_VERSION | 190 | 191 | 192 | 193;
     tables: readonly string[];
 }
 
@@ -150,10 +150,12 @@ export function validateV189Database(
     if (
         schemaVersion !== V189_SCHEMA_VERSION &&
         schemaVersion !== 190 &&
-        schemaVersion !== 191
+        schemaVersion !== 191 &&
+        schemaVersion !== 192 &&
+        schemaVersion !== 193
     ) {
         throw new V189SchemaError(
-            `Unsupported MyExpenses schema: expected 189, 190, or 191, received ${String(schemaVersion)}`,
+            `Unsupported MyExpenses schema: expected 189, 190, 191, 192, or 193, received ${String(schemaVersion)}`,
         );
     }
 

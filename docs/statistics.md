@@ -3,7 +3,7 @@
 ## Fuente y unidades
 
 La SQLite `BACKUP` de la copia de seguridad de MyExpenses es la fuente canónica.
-El importador valida los esquemas 189, 190 y 191 y genera apuntes auditables en el artefacto
+El importador valida los esquemas 189, 190, 191, 192 y 193 y genera apuntes auditables en el artefacto
 versionado `data/app-dataset.json`:
 
 - una transacción directa produce un apunte;
@@ -234,7 +234,7 @@ verificada está documentada con referencias oficiales en
 
 ## Límites conocidos
 
-El adaptador soporta únicamente los esquemas 189, 190 y 191. Otra actualización
+El adaptador soporta únicamente los esquemas 189, 190, 191, 192 y 193. Otra actualización
 de `PRAGMA user_version` requiere revisar la migración y verificar la paridad
 antes de aceptarse; no se supone compatibilidad futura. La zona horaria no está guardada en
 el backup y debe proporcionarse expresamente. Los backups cifrados tampoco se

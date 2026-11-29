@@ -1066,9 +1066,11 @@ function assertCanonicalMetadata(
     if (
         canonical.metadata.schemaVersion !== 189 &&
         canonical.metadata.schemaVersion !== 190 &&
-        canonical.metadata.schemaVersion !== 191
+        canonical.metadata.schemaVersion !== 191 &&
+        canonical.metadata.schemaVersion !== 192 &&
+        canonical.metadata.schemaVersion !== 193
     ) {
-        fail("Canonical dataset", "expected schema 189, 190, or 191");
+        fail("Canonical dataset", "expected schema 189, 190, 191, 192, or 193");
     }
     const preferences = canonical.metadata.preferences;
     if (

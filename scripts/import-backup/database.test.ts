@@ -43,7 +43,7 @@ test("rejects non-SQLite bytes and unknown schema versions", async () => {
         withBackupDatabase(new Uint8Array([1, 2, 3]), () => undefined),
         hasDatabaseErrorCode("INVALID_DATABASE"),
     );
-    await Promise.all([188, 192].map(async (schemaVersion) => {
+    await Promise.all([188, 194].map(async (schemaVersion) => {
         const wrongVersion = await createSchema189DatabaseFixture({ schemaVersion });
         await assert.rejects(
             withBackupDatabase(wrongVersion, () => undefined),
@@ -61,14 +61,16 @@ test("schema 190 retains its original version and the query-only boundary", asyn
     });
 });
 
-test("schema 191 retains its original version and the query-only boundary", async () => {
-    const bytes = await createSchema189DatabaseFixture({ schemaVersion: 191 });
-    await withBackupDatabase(bytes, (database, metadata) => {
-        assert.equal(metadata.schemaVersion, 191);
-        assert.equal(database.exec("PRAGMA user_version")[0]?.values[0]?.[0], 191);
-        assert.throws(() => database.run("PRAGMA user_version = 189"), /read-?only/iu);
+for (const schemaVersion of [191, 192, 193] as const) {
+    test(`schema ${schemaVersion} retains its original version and the query-only boundary`, async () => {
+        const bytes = await createSchema189DatabaseFixture({ schemaVersion });
+        await withBackupDatabase(bytes, (database, metadata) => {
+            assert.equal(metadata.schemaVersion, schemaVersion);
+            assert.equal(database.exec("PRAGMA user_version")[0]?.values[0]?.[0], schemaVersion);
+            assert.throws(() => database.run("PRAGMA user_version = 189"), /read-?only/iu);
+        });
     });
-});
+}
 
 test("rejects schema 189 files missing required tables or columns", async () => {
     const missingTable = await createSchema189DatabaseFixture({

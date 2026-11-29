@@ -65,7 +65,7 @@ export interface V189LocalTimestamp {
 
 export interface V189Metadata {
     source: "MyExpenses";
-    schemaVersion: typeof V189_SCHEMA_VERSION | 190 | 191;
+    schemaVersion: typeof V189_SCHEMA_VERSION | 190 | 191 | 192 | 193;
     timeZone: string;
     preferences: V189Preferences;
     policies: {

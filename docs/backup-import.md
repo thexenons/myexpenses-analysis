@@ -7,7 +7,7 @@ válido más reciente en su nombre y genera un único `data/app-dataset.json`. L
 copia original, la base SQLite y las preferencias no se publican ni se extraen
 al disco.
 
-La implementación admite los esquemas SQLite `189`, `190` y `191`, conservando
+La implementación admite los esquemas SQLite `189`, `190`, `191`, `192` y `193`, conservando
 la versión real de la copia en `source.schemaVersion`. El esquema `189` se
 verificó con MyExpenses `4.1.0.2` (`versionCode 871`) y el `190` con `4.1.2`
 (`versionCode 880`). El `191` se contrastó contra la migración oficial y la
@@ -23,6 +23,10 @@ transferencias. La migración `190 → 191` tampoco altera tablas ni consultas:
 rellena `currency.fraction_digits` sólo para monedas usadas por cuentas que aún
 no lo tenían. El importador ya exige de forma explícita una precisión válida
 para cada moneda usada. No se migra ni se modifica la base original.
+
+Las versiones `192` y `193` se contrastaron únicamente contra el esquema real de un backup 193:
+las tablas y columnas del contrato 189 se conservan y solo aparecen las tablas auxiliares
+`transactions_fts*` (búsqueda de texto), que el importador no lee.
 
 ```sh
 pnpm data:import-backup -- \
@@ -76,7 +80,7 @@ Antes de consultar datos se comprueba:
 - que la entrada `BACKUP` sea una SQLite válida y que `PRAGMA quick_check`
   devuelva `ok`;
 - que no existan violaciones de claves foráneas;
-- que `PRAGMA user_version` sea `189`, `190` o `191` y estén presentes las tablas
+- que `PRAGMA user_version` sea `189`, `190`, `191`, `192` o `193` y estén presentes las tablas
   y columnas usadas;
 - que el ZIP no contenga cifrado, enlaces simbólicos, rutas atravesables,
   duplicados, métodos de compresión inesperados o tamaños/ratios superiores a

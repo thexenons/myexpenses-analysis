@@ -215,7 +215,7 @@ test("validates the exact schema version before inspecting data", () => {
             () => validateV189Database(database),
             (error: unknown) =>
                 error instanceof V189SchemaError &&
-                error.message.includes("expected 189, 190, or 191, received 188"),
+                error.message.includes("expected 189, 190, 191, 192, or 193, received 188"),
         );
     } finally {
         database.close();
